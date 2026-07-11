@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emil Sonu Sam — QA/QC Electrical Engineer</title>
+<meta name="description" content="Emil Sonu Sam — QA/QC Electrical Engineer specializing in electrical infrastructure, utilities and MEP projects across the UAE and India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --bg-panel:#111111;
+    --bg-panel-2:#1a1a1a;
+    --line:#2b2b2b;
+    --line-soft:#1c1c1c;
+    --amber:#f0a83a;
+    --amber-dim:#c98a2c;
+    --teal:#4fd1c5;
+    --text:#e9edf5;
+    --text-muted:#8fa0bb;
+    --text-faint:#5c6d8a;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+
+    --pale-bg:#eef1f6;
+    --pale-panel:#ffffff;
+    --pale-panel-2:#f3f5f9;
+    --pale-line:#d8dee8;
+    --pale-line-soft:#e3e8f0;
+    --pale-text:#141d2c;
+    --pale-text-muted:#4c5872;
+    --pale-text-faint:#8a93a8;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  ::selection{background:var(--amber); color:#000000;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(0,0,0,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .logo{font-family:var(--mono); font-size:14px; color:var(--amber); letter-spacing:0.5px; display:flex; align-items:center; gap:8px;}
+  .logo .dot{width:7px;height:7px;border-radius:50%;background:var(--teal); box-shadow:0 0 8px var(--teal); animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+  .navlinks{display:flex; gap:28px; font-size:14px; color:var(--text-muted);}
+  .navlinks a{transition:color .2s;}
+  .navlinks a:hover{color:var(--amber);}
+  .nav-cta{font-family:var(--mono); font-size:12px; border:1px solid var(--amber-dim); color:var(--amber); padding:8px 14px; border-radius:2px; transition:.2s;}
+  .nav-cta:hover{background:var(--amber); color:#000000;}
+  .navlinks{ }
+  @media(max-width:760px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:110px 0 90px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--teal);
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--teal);}
+  h1.name{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(30px, 6.4vw, 68px);
+    line-height:1.02; letter-spacing:-1.5px; color:var(--text);
+    margin-bottom:18px;
+    white-space:nowrap;
+  }
+  .hero-title{
+    font-family:var(--body); font-weight:500; font-size:clamp(16px,2.4vw,21px);
+    color:var(--text-muted); max-width:640px; margin-bottom:28px;
+  }
+  .hero-title strong{color:var(--amber); font-weight:500;}
+  .hero-profile{
+    max-width:680px; color:var(--text-muted); font-size:15.5px; margin-bottom:36px;
+    text-align:justify; hyphens:auto;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .chip{
+    font-family:var(--mono); font-size:12.5px; color:var(--text-muted);
+    border:1px solid var(--line); padding:8px 13px; border-radius:2px;
+    display:flex; align-items:center; gap:7px;
+  }
+  .chip svg{width:13px;height:13px; stroke:var(--amber); flex-shrink:0;}
+
+  /* schematic decoration */
+  .schematic{
+    position:absolute; top:0; right:0; width:46%; height:100%;
+    opacity:0.55; pointer-events:none;
+  }
+  @media(max-width:900px){ .schematic{display:none;} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:88px 0; border-bottom:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:44px;}
+  .sec-num{font-family:var(--mono); color:var(--amber-dim); font-size:13px;}
+  .sec-title{font-family:var(--display); font-weight:600; font-size:clamp(24px,3.4vw,34px); letter-spacing:-0.5px;}
+  .sec-rule{flex:1; height:1px; background:var(--line);}
+
+  /* ---------- COMPETENCIES ---------- */
+  .panel-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .panel{background:var(--bg-panel); padding:26px 24px; transition:background .2s;}
+  .panel:hover{background:var(--bg-panel-2);}
+  .panel-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+  .panel-label{font-family:var(--mono); font-size:11px; color:var(--teal); letter-spacing:1px; text-transform:uppercase;}
+  .switch{width:30px; height:16px; border:1px solid var(--amber-dim); border-radius:8px; position:relative; flex-shrink:0;}
+  .switch::after{content:''; position:absolute; top:2px; left:16px; width:10px; height:10px; border-radius:50%; background:var(--amber);}
+  .panel-title{font-family:var(--display); font-weight:600; font-size:17px; margin-bottom:8px;}
+  .panel-body{font-size:13.5px; color:var(--text-muted); text-align:justify; hyphens:auto;}
+
+  /* ---------- EXPERIENCE / SINGLE-LINE DIAGRAM ---------- */
+  .feeder-list{position:relative;}
+  .bus{
+    position:absolute; left:19px; top:8px; bottom:8px; width:2px;
+    background:repeating-linear-gradient(to bottom, var(--amber-dim) 0, var(--amber-dim) 6px, transparent 6px, transparent 11px);
+  }
+  @media(max-width:640px){ .bus{left:15px;} }
+  .feeder{position:relative; padding-left:64px; margin-bottom:52px;}
+  @media(max-width:640px){ .feeder{padding-left:48px;} }
+  .feeder:last-child{margin-bottom:0;}
+  .node{
+    position:absolute; left:0; top:2px; width:40px; height:40px;
+    border:2px solid var(--amber); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--bg); z-index:2;
+    font-family:var(--mono); font-size:10px; color:var(--amber); font-weight:600;
+  }
+  @media(max-width:640px){ .node{width:32px; height:32px; font-size:8.5px;} }
+  .feeder-tag{font-family:var(--mono); font-size:11.5px; color:var(--amber); letter-spacing:1px; margin-bottom:6px;}
+  .feeder-role{font-family:var(--display); font-weight:600; font-size:20px; margin-bottom:4px;}
+  .feeder-org{color:var(--teal); font-size:14.5px; margin-bottom:4px;}
+  .feeder-date{font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-bottom:16px;}
+  .feeder ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .feeder li{font-size:14.5px; color:var(--text-muted); position:relative; padding-left:18px; text-align:justify; hyphens:auto;}
+  .feeder li::before{content:'—'; position:absolute; left:0; color:var(--line); font-family:var(--mono);}
+
+  .feeder.active .node{background:var(--amber); color:var(--bg); box-shadow:0 0 14px rgba(240,168,58,0.5);}
+
+  /* ---------- PROJECTS ---------- */
+  .proj-cols{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media(max-width:760px){ .proj-cols{grid-template-columns:1fr;} }
+  .proj-col{background:var(--bg-panel); padding:28px 26px;}
+  .proj-col h3{font-family:var(--mono); font-size:12.5px; color:var(--amber); letter-spacing:1px; text-transform:uppercase; margin-bottom:18px; padding-bottom:12px; border-bottom:1px dashed var(--line);}
+  .proj-col ul{list-style:none; display:flex; flex-direction:column; gap:13px;}
+  .proj-col li{font-size:14px; color:var(--text-muted); padding-left:16px; position:relative; text-align:justify; hyphens:auto;}
+  .proj-col li::before{content:'▸'; position:absolute; left:0; color:var(--teal); font-size:11px; top:3px;}
+
+  /* ---------- EDU / CERTS split ---------- */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  @media(max-width:760px){ .split{grid-template-columns:1fr; gap:44px;} }
+  .edu-item{margin-bottom:22px;}
+  .edu-item:last-child{margin-bottom:0;}
+  .edu-degree{font-family:var(--display); font-weight:600; font-size:16.5px; margin-bottom:4px;}
+  .edu-school{color:var(--text-muted); font-size:14px;}
+  .cert-list{display:flex; flex-direction:column; gap:0;}
+  .cert-item{display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid var(--line-soft); font-size:14px; color:var(--text-muted);}
+  .cert-item:first-child{padding-top:0;}
+  .cert-item::before{content:'✓'; color:var(--teal); font-family:var(--mono); font-size:12px; margin-top:2px; flex-shrink:0;}
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub{border-left:2px solid var(--line); padding-left:20px; margin-bottom:22px;}
+  .pub:last-child{margin-bottom:0;}
+  .pub-title{font-family:var(--display); font-weight:600; font-size:15.5px; margin-bottom:4px; font-style:italic;}
+  .pub-meta{font-family:var(--mono); font-size:12px; color:var(--text-faint);}
+
+  /* ---------- LANGUAGES ---------- */
+  .lang-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .lang-chip{font-family:var(--mono); font-size:13px; padding:10px 18px; border:1px solid var(--line); color:var(--text-muted); border-radius:2px;}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{padding:80px 0 60px; text-align:center;}
+  .contact-title{font-family:var(--display); font-weight:700; font-size:clamp(28px,4.5vw,42px); margin-bottom:18px; letter-spacing:-1px;}
+  .contact-sub{color:var(--text-muted); max-width:480px; margin:0 auto 34px; font-size:15px; text-align:justify; hyphens:auto;}
+  .contact-btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:56px;}
+  .btn{font-family:var(--mono); font-size:13.5px; padding:14px 26px; border-radius:2px; border:1px solid var(--amber); color:var(--amber); transition:.2s;}
+  .btn.primary{background:var(--amber); color:#000000;}
+  .btn:hover{background:var(--amber); color:#000000;}
+  .btn.primary:hover{background:transparent; color:var(--amber);}
+  .foot-note{font-family:var(--mono); font-size:11.5px; color:var(--text-faint);}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- PALE THEME SECTIONS ---------- */
+  section.theme-pale{
+    --bg-panel:var(--pale-panel);
+    --bg-panel-2:var(--pale-panel-2);
+    --line:var(--pale-line);
+    --line-soft:var(--pale-line-soft);
+    --text:var(--pale-text);
+    --text-muted:var(--pale-text-muted);
+    --text-faint:var(--pale-text-faint);
+    background-color:var(--pale-bg);
+  }
+  section.theme-pale .switch::after{background:var(--amber-dim);}
+  section.theme-pale ::selection{background:var(--amber); color:#fff;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>EMIL SONU SAM</div>
+    <div class="navlinks">
+      <a href="#competencies">Competencies</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#credentials">Credentials</a>
+    </div>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="schematic" viewBox="0 0 500 600" preserveAspectRatio="xMidYMid meet">
+    <g stroke="#2b2b2b" stroke-width="1.5" fill="none">
+      <line x1="100" y1="40" x2="100" y2="560"/>
+      <line x1="250" y1="40" x2="250" y2="560"/>
+      <line x1="400" y1="40" x2="400" y2="560"/>
+      <line x1="60" y1="120" x2="140" y2="120"/>
+      <line x1="210" y1="220" x2="290" y2="220"/>
+      <line x1="360" y1="320" x2="440" y2="320"/>
+      <line x1="60" y1="420" x2="140" y2="420"/>
+      <line x1="210" y1="500" x2="290" y2="500"/>
+    </g>
+    <g fill="none" stroke="#f0a83a" stroke-width="1.5">
+      <circle cx="100" cy="120" r="10"/>
+      <circle cx="250" cy="220" r="10"/>
+      <circle cx="400" cy="320" r="10"/>
+      <circle cx="100" cy="420" r="10"/>
+      <circle cx="250" cy="500" r="10"/>
+    </g>
+    <g fill="#4fd1c5">
+      <rect x="94" y="180" width="12" height="20"/>
+      <rect x="244" y="280" width="12" height="20"/>
+      <rect x="394" y="60" width="12" height="20"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">QA/QC Electrical Engineer · Abu Dhabi, UAE</div>
+    <h1 class="name">Emil Sonu Sam</h1>
+    <p class="hero-title">Quality assurance and quality control across <strong>MV/LV electrical infrastructure</strong>, utilities, and MEP building services — from design intent to final energization.</p>
+    <p class="hero-profile">Results-driven electrical engineer with a decade of experience spanning infrastructure construction, building services, and academia across the UAE and India. Deep technical grounding in substations, street lighting, ring main units, and fiber-optic networks, paired with hands-on command of QA/QC documentation, FAT/SAT coordination, and authority compliance under TAQA and ADQCC standards.</p>
+    <div class="hero-meta">
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21c-4-4.5-7-8-7-11.5A7 7 0 0 1 12 2a7 7 0 0 1 7 7.5C19 13 16 16.5 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Abu Dhabi, UAE</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 3a2 2 0 0 1-.5 2.1L8 10.1a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c1 .3 2 .5 3 .7a2 2 0 0 1 1.6 2z"/></svg>+971 52 542 8351</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>emilsonusam@gmail.com</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>linkedin.com/in/emilsonusam</div>
+    </div>
+  </div>
+</header>
+
+<section id="competencies" class="theme-pale">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Core Competencies</h2><div class="sec-rule"></div></div>
+    <div class="panel-grid">
+      <div class="panel reveal"><div class="panel-head"><span class="panel-label">QA/QC</span><span class="switch"></span></div><div class="panel-title">Quality Assurance &amp; Control</div><div class="panel-body">Method statements, risk assessments, ITPs, NCR/SOR management, internal audits, WIR/MIR inspections, FAT/SAT procedures, supplier management.</div></div>
+      <div class="panel reveal"><div class="panel-head"><span class="panel-label">Coordination</span><span class="switch"></span></div><div class="panel-title">Technical Coordination</div><div class="panel-body">RFIs, shop drawings, cross-functional coordination with clients, consultants, authorities, suppliers and testing teams to expedite approvals and milestones.</div></div>
+      <div class="panel reveal"><div class="panel-head"><span class="panel-label">Infrastructure</span><span class="switch"></span></div><div class="panel-title">Electrical Infrastructure &amp; Utility</div><div class="panel-body">MV/LV distribution systems, substations, package unit substations, RMUs, power transformers, feeder pillars, service turrets, street lighting, FOC/DMS networks.</div></div>
+      <div class="panel reveal"><div class="panel-head"><span class="panel-label">MEP</span><span class="switch"></span></div><div class="panel-title">Building &amp; MEP Projects</div><div class="panel-body">High-rise towers, residential villas, commercial buildings, fit-out and refurbishment — electrical services, low-current, HVAC, plumbing, fire and security systems.</div></div>
+      <div class="panel reveal"><div class="panel-head"><span class="panel-label">Commissioning</span><span class="switch"></span></div><div class="panel-title">Testing, Commissioning &amp; Handover</div><div class="panel-body">FAT, SAT, pre-commissioning, energization support, snagging/de-snagging, as-built documentation, O&amp;M manuals, close-out dossiers.</div></div>
+      <div class="panel reveal"><div class="panel-head"><span class="panel-label">Compliance</span><span class="switch"></span></div><div class="panel-title">Authority Compliance</div><div class="panel-body">TAQA Distribution standards, Abu Dhabi EWR, ADQCC requirements, project specifications and applicable IEC standards.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Experience</h2><div class="sec-rule"></div></div>
+    <div class="feeder-list">
+      <div class="bus"></div>
+
+      <div class="feeder active reveal">
+        <div class="node">01</div>
+        <div class="feeder-tag">FDR-01 // ACTIVE</div>
+        <div class="feeder-role">Senior QA/QC Engineer (Electrical)</div>
+        <div class="feeder-org">National Projects &amp; Construction LLC — TROJAN Group, Abu Dhabi, UAE</div>
+        <div class="feeder-date">Oct 2023 — Present</div>
+        <ul>
+          <li>Prepared and reviewed QA/QC documentation — method statements, ITPs, checklists, submittals, FAT/SAT reports, NCR/SOR actions, MIRs and WIRs.</li>
+          <li>Ensured construction activities and materials complied with TAQA standards, project specifications and client requirements.</li>
+          <li>Coordinated and attended Factory Acceptance Tests with consultants and TAQA engineers at manufacturer facilities.</li>
+          <li>Monitored Site Acceptance Testing and energization work order approvals through the ADWEA Maximo portal.</li>
+          <li>Prepared handover and close-out documentation — Code-A submittals, asset registers, as-built records, O&amp;M manuals.</li>
+        </ul>
+      </div>
+
+      <div class="feeder reveal">
+        <div class="node">02</div>
+        <div class="feeder-tag">FDR-02</div>
+        <div class="feeder-role">Projects Engineer</div>
+        <div class="feeder-org">Elden Electromechanical Works LLC, Dubai, UAE</div>
+        <div class="feeder-date">Dec 2021 — Oct 2023</div>
+        <ul>
+          <li>Reviewed BOQs, IFC drawings and revisions against site conditions and consultant approvals.</li>
+          <li>Led progress meetings, addressed bottlenecks, and reported mitigation plans to management.</li>
+          <li>Implemented and monitored MEP work on site in coordination with civil works and subcontractors.</li>
+          <li>Coordinated authority inspections, internal snagging and de-snagging, and project close-out documentation.</li>
+        </ul>
+      </div>
+
+      <div class="feeder reveal">
+        <div class="node">03</div>
+        <div class="feeder-tag">FDR-03</div>
+        <div class="feeder-role">Electrical Design Engineer</div>
+        <div class="feeder-org">Amnear Engineers, Kerala, India</div>
+        <div class="feeder-date">Dec 2019 — Jul 2021</div>
+        <ul>
+          <li>Prepared electrical services designs, load schedules and layout drawings for residential and commercial projects.</li>
+          <li>Designed lighting systems in RELUX; drafted lighting, power, fire alarm and ELV drawings in AutoCAD.</li>
+          <li>Performed load calculations, cable sizing, voltage drop analysis and distribution board scheduling.</li>
+          <li>Ran quantity surveying and BOQ preparation using PlanSwift to support estimation and procurement.</li>
+        </ul>
+      </div>
+
+      <div class="feeder reveal">
+        <div class="node">04</div>
+        <div class="feeder-tag">FDR-04</div>
+        <div class="feeder-role">Assistant Professor — Electrical Engineering</div>
+        <div class="feeder-org">St. Thomas Institute for Science and Technology, India</div>
+        <div class="feeder-date">Jan 2016 — Dec 2019</div>
+        <ul>
+          <li>Delivered undergraduate lectures in Power Systems, Electrical Machines, Power Electronics and Control Systems.</li>
+          <li>Developed lesson plans, lab manuals and assessment methods aligned with university curriculum.</li>
+          <li>Guided undergraduate final-year projects, dissertations and technical research.</li>
+          <li>Coordinated academic accreditation activities, workshops and student development programs.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="theme-pale">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Key Projects</h2><div class="sec-rule"></div></div>
+    <div class="proj-cols">
+      <div class="proj-col reveal">
+        <h3>National Projects &amp; Construction LLC</h3>
+        <ul>
+          <li>Infrastructure &amp; Utilities Works, Reem Hills Development — Phase I, Abu Dhabi</li>
+          <li>Infrastructure &amp; Utilities Works, Reem Hills Development — Phase II, Abu Dhabi</li>
+          <li>Maysan Development Phase-01 — buildings, sitewide infrastructure &amp; landscape, Reem Island</li>
+          <li>Traffic Improvement on E20 and construction of 2 bridges (IC3 &amp; IC5), Khalifa City</li>
+          <li>Al Hudayriat Island (West) Infrastructure Works — Phase 01</li>
+          <li>Al Hudayriat Island (PDA) Infrastructure Works — Phase 01</li>
+          <li>Roads &amp; Infrastructure, Mohammed Bin Zayed City, Zone D &amp; G Stage 2 (Closeout)</li>
+        </ul>
+      </div>
+      <div class="proj-col reveal">
+        <h3>Elden Electromechanical Works LLC</h3>
+        <ul>
+          <li>Al Salam 45-Storey Tower Refurbishment Works, Media City, Dubai</li>
+          <li>Warehouse Gym, Yas Island, Abu Dhabi</li>
+          <li>Al Salam Tower Floor Segregation &amp; Authority Approval, Media City, Dubai</li>
+          <li>GMG Electrical Maintenance Works, Dubai Hills, Dubai</li>
+          <li>Al Salam Tower Reception Fit-out Works, Media City, Dubai</li>
+          <li>Bikanervala Restaurant, Sheikh Zayed Road, Dubai</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Education &amp; Credentials</h2><div class="sec-rule"></div></div>
+    <div class="split">
+      <div class="reveal">
+        <div class="edu-item">
+          <div class="edu-degree">M.Tech — Electrical Engineering (Power System &amp; Control)</div>
+          <div class="edu-school">Government Engineering College Barton Hill, University of Kerala, India</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">B.Tech — Electrical &amp; Electronics Engineering</div>
+          <div class="edu-school">University of Kerala, India</div>
+        </div>
+
+        <div style="margin-top:36px;">
+          <h3 style="font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Publications</h3>
+          <div class="pub">
+            <div class="pub-title">Tesla Coil — Double Tuned Resonant Transformer: Analysis and Design</div>
+            <div class="pub-meta">International Journal of Advanced Research in Electrical, Electronics and Instrumentation Engineering, Jan 2016</div>
+          </div>
+          <div class="pub">
+            <div class="pub-title">Grid Tied PV-Battery Inverter System with Power Availability-Based Reconfiguration</div>
+            <div class="pub-meta">4th National Conference on Emerging Technologies, GECB Trivandrum, Sep 2015</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="cert-list">
+          <div class="cert-item">ADM Licensed Electrical Engineer</div>
+          <div class="cert-item">SOE Approved Electrical Engineer</div>
+          <div class="cert-item">ADQCC Certified</div>
+          <div class="cert-item">GATE (India) — Electrical Engineering, 2013</div>
+          <div class="cert-item">NEBOSH International General Certificate in Occupational Health &amp; Safety (Credit)</div>
+          <div class="cert-item">IOSH Certificate in Managing Safely</div>
+          <div class="cert-item">Designing &amp; Drafting — Electrical, HVAC, Firefighting &amp; Plumbing, STED Council India</div>
+          <div class="cert-item">AutoCAD 2D &amp; AutoCAD Electrical, Autodesk</div>
+          <div class="cert-item">Grid-Connected Photovoltaic System — Design &amp; Installation, GSES India</div>
+          <div class="cert-item">Basic Fire-Fighting &amp; Basic First Aid</div>
+        </div>
+
+        <div style="margin-top:32px;">
+          <h3 style="font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:1px; text-transform:uppercase; margin-bottom:14px;">Languages</h3>
+          <div class="lang-row">
+            <span class="lang-chip">English</span>
+            <span class="lang-chip">Hindi</span>
+            <span class="lang-chip">Malayalam</span>
+          </div>
+        </div>
+
+        <div style="margin-top:32px;">
+          <h3 style="font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:1px; text-transform:uppercase; margin-bottom:14px;">Software &amp; Tools</h3>
+          <div class="lang-row">
+            <span class="lang-chip">Aconex</span>
+            <span class="lang-chip">A-Site</span>
+            <span class="lang-chip">AutoCAD</span>
+            <span class="lang-chip">MS Office</span>
+            <span class="lang-chip">Adobe Acrobat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-title">Let's connect the circuit.</div>
+    <p class="contact-sub">Open to QA/QC and electrical engineering opportunities across infrastructure, utilities and MEP projects.</p>
+    <div class="contact-btns">
+      <a class="btn primary" href="mailto:emilsonusam@gmail.com">Send an email</a>
+      <a class="btn" href="https://linkedin.com/in/emilsonusam" target="_blank" rel="noopener">View LinkedIn</a>
+    </div>
+    <div class="foot-note">EMIL SONU SAM · ABU DHABI, UAE · © 2026</div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
